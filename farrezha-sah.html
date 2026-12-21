@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b4f">
+<title>فرّزها صح — موقع إعادة التدوير</title>
+<meta name="description" content="موقع تفاعلي عن إعادة التدوير: لعبة فرز، حاسبة أثر، وكويز بشهادة. مسابقة نعم نستطيع.">
+<style>
+:root{
+  --g1:#0b6b4f; --g2:#149b70; --mint:#e9f6ef; --mint2:#d3eee0;
+  --ink:#0f2e26; --muted:#5c7a70; --card:#fff; --line:#dcebe4;
+  --amber:#ffb703; --amber-d:#ef9d00;
+  --blue:#2f80ed; --yellow:#eaa300; --silver:#8b95a6; --green:#39a85a; --red:#e2574c;
+  --sh:0 6px 18px rgba(11,107,79,.10);
+  --sh2:0 2px 8px rgba(11,107,79,.08);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#f2f8f5; color:var(--ink);
+  font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.75; padding-bottom:92px;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.12em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(135deg,#0b6b4f 0%,#12946b 60%,#1aa87a 100%);
+  color:#fff;padding:12px 0 14px;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 6px 18px rgba(11,107,79,.22);
+}
+header.top .bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;
+  background:rgba(255,255,255,.16);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.logo svg{width:26px;height:26px;stroke:#fff;stroke-width:1.9}
+.brand b{display:block;font-size:19px;line-height:1.25;letter-spacing:0}
+.brand small{display:block;font-size:11.5px;opacity:.85;line-height:1.4}
+.badge{
+  font-size:10.5px;line-height:1.3;text-align:center;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  padding:5px 9px;border-radius:11px;font-weight:600;
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:540px;margin:0 auto;padding:0 16px}
+main{padding-top:16px}
+.view{display:none}
+.view.on{display:block;animation:up .28s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh2);border:1px solid var(--line)}
+.card+.card{margin-top:12px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;margin:22px 0 10px}
+.sec-title .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 8px}
+.lead{color:var(--muted);font-size:14.5px;line-height:1.85}
+.hr{height:1px;background:var(--line);margin:14px 0;border:0}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<style>
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;
+  background:linear-gradient(160deg,#ffffff 0%,#eef9f2 100%);
+  border:1px solid var(--line);box-shadow:var(--sh);
+}
+.hero h1{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.2px}
+.hero p{margin-top:8px;font-size:14.5px;line-height:1.9;color:#31564b}
+.hero .blob{position:absolute;inset-inline-start:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#c9f0d9,#e9f6ef 70%);opacity:.9}
+.hero .blob.b2{inset-inline-start:auto;inset-inline-end:-50px;top:auto;bottom:-60px;width:150px;height:150px;
+  background:radial-gradient(circle at 60% 40%,#ffe9b3,#fff8e6 70%)}
+.hero>*{position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--g1);
+  font-size:12px;font-weight:800;display:grid;place-items:center;margin:0 auto 6px}
+.step .t{font-size:12.5px;font-weight:700;line-height:1.5}
+.step .d{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 12px;box-shadow:var(--sh2)}
+.stat .v{font-size:24px;font-weight:800;color:var(--g1);line-height:1.2;letter-spacing:-.5px}
+.stat .v span{font-size:13px;font-weight:700;color:var(--muted)}
+.stat .k{font-size:12.5px;font-weight:700;margin-top:4px;line-height:1.6}
+.stat .s{font-size:10px;color:#8aa398;margin-top:5px;line-height:1.5}
+.stat.wide{grid-column:1/-1}
+.stat.wide .v{color:var(--amber-d)}
+
+/* ---------- lists / cta ---------- */
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14px;line-height:1.8;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border:0;padding-bottom:0}
+.tick{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:var(--mint);color:var(--g1);
+  display:grid;place-items:center;margin-top:2px}
+.tick svg{width:13px;height:13px;stroke-width:2.6}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:52px;border-radius:15px;font-weight:700;font-size:15px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;stroke-width:2}
+.btn.primary{background:linear-gradient(135deg,var(--g2),var(--g1));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(11,107,79,.25)}
+.btn.amber{background:linear-gradient(135deg,#ffc32b,var(--amber-d));color:#3a2a00;border-color:transparent;box-shadow:0 6px 14px rgba(239,157,0,.28)}
+.btn.block{grid-column:1/-1;width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+details.src{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.src summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13px;font-weight:700;color:var(--g1);display:flex;justify-content:space-between;align-items:center}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary:after{content:"+";font-size:18px;font-weight:700}
+details.src[open] summary:after{content:"–"}
+details.src .body{font-size:11.5px;line-height:1.9;color:var(--muted);padding-bottom:12px}
+details.src .body a{color:var(--g1);word-break:break-all}
+</style>
+<style>
+/* ---------- game ---------- */
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;box-shadow:var(--sh2)}
+.chip svg{width:15px;height:15px;stroke-width:2.2}
+.chip.score{color:var(--g1)}
+.chip.streak{color:var(--amber-d)}
+.pbar{height:8px;border-radius:99px;background:#dcece4;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g2),var(--amber));transition:width .3s ease}
+.item{
+  background:linear-gradient(165deg,#ffffff,#f4fbf7);border:1px solid var(--line);
+  border-radius:20px;padding:18px 16px 16px;text-align:center;box-shadow:var(--sh);
+}
+.item .art{width:112px;height:112px;margin:2px auto 6px;display:grid;place-items:center;
+  background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line),0 6px 16px rgba(11,107,79,.08)}
+.item .art svg{width:74px;height:74px;stroke-width:1.7}
+.item .name{font-size:20px;font-weight:800;line-height:1.4}
+.item .q{font-size:13px;color:var(--muted);margin-top:2px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bin{
+  background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 8px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:var(--sh2);
+  transition:transform .12s ease,border-color .15s ease,background .15s ease;
+}
+.bin:active{transform:scale(.96)}
+.bin .art{width:46px;height:46px;display:grid;place-items:center;border-radius:13px}
+.bin .art svg{width:30px;height:30px;stroke-width:1.8}
+.bin .lbl{font-size:13.5px;font-weight:800}
+.bin[data-c="plastic"] .art{background:#e7f0ff;color:var(--blue)}
+.bin[data-c="paper"] .art{background:#fff5dc;color:var(--yellow)}
+.bin[data-c="metal"] .art{background:#eef1f6;color:#5d6b80}
+.bin[data-c="organic"] .art{background:#e6f6ea;color:var(--green)}
+.bin.ok{border-color:#39a85a;background:#eafaf0}
+.bin.no{border-color:#e2574c;background:#fdeeec}
+.bin.dim{opacity:.55}
+.fb{margin-top:12px;border-radius:16px;padding:13px 14px;display:none;font-size:13.5px;line-height:1.85;border:1px solid transparent}
+.fb.on{display:block;animation:up .2s ease both}
+.fb.good{background:#eafaf0;border-color:#bfe8cd;color:#14663a}
+.fb.bad{background:#fdeeec;border-color:#f6cfca;color:#8f2a20}
+.fb .h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;margin-bottom:3px}
+.fb .h svg{width:17px;height:17px;stroke-width:2.6}
+.fb .next{margin-top:10px;width:100%}
+.end{text-align:center;padding:8px 4px 4px}
+.ring{width:128px;height:128px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--g2) var(--p,70%), #dcece4 0);position:relative}
+.ring:before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+.ring .in{position:relative;text-align:center}
+.ring b{display:block;font-size:30px;font-weight:800;color:var(--g1);line-height:1.1}
+.ring small{font-size:11px;color:var(--muted)}
+.end h3{font-size:19px;font-weight:800;margin-top:2px}
+.end p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* ---------- calculator ---------- */
+.slider-row{padding:14px 0;border-bottom:1px dashed var(--line)}
+.slider-row:last-of-type{border-bottom:0}
+.slider-row .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.slider-row .lbl{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700}
+.slider-row .lbl .mini{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--mint);color:var(--g1)}
+.slider-row .lbl .mini svg{width:19px;height:19px;stroke-width:1.8}
+.slider-row .num{font-size:20px;font-weight:800;color:var(--g1);min-width:52px;text-align:center;
+  background:var(--mint);border-radius:10px;padding:2px 6px;line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:2px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:#dcece4}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:#fff;border:3px solid var(--g2);margin-top:-9px;box-shadow:0 2px 6px rgba(11,107,79,.3)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#dcece4}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--g2)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.out{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh2)}
+.out .v{font-size:21px;font-weight:800;color:var(--g1);line-height:1.3}
+.out .v span{font-size:12px;font-weight:700;color:var(--muted)}
+.out .k{font-size:12px;font-weight:700;margin-top:2px}
+.out .s{font-size:10px;color:#8aa398;margin-top:3px;line-height:1.5}
+.out.amber .v{color:var(--amber-d)}
+.out.blue .v{color:var(--blue)}
+.out.wide{grid-column:1/-1;background:linear-gradient(160deg,#f6fdf9,#eef8f2)}
+.out.wide .k{margin-top:0;font-size:12.5px}
+.out.wide .v{font-size:26px;margin-top:2px}
+.meth{font-size:11px;color:var(--muted);line-height:1.9;margin-top:10px}
+</style>
+<style>
+/* ---------- quiz ---------- */
+.qmeta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh2)}
+.qbox .qtext{font-size:16.5px;font-weight:800;line-height:1.75}
+.opts{display:grid;gap:9px;margin-top:13px}
+.opt{
+  display:flex;align-items:center;gap:10px;text-align:start;
+  background:#fbfefc;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;
+  font-size:14.5px;line-height:1.6;min-height:52px;transition:transform .1s,border-color .15s,background .15s;
+}
+.opt:active{transform:scale(.985)}
+.opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--mint);color:var(--g1);
+  font-size:12px;font-weight:800;display:grid;place-items:center}
+.opt.ok{border-color:#39a85a;background:#eafaf0}
+.opt.no{border-color:#e2574c;background:#fdeeec}
+.opt.dim{opacity:.5}
+.opt.ok .k{background:#39a85a;color:#fff}
+.opt.no .k{background:#e2574c;color:#fff}
+.intro{text-align:center;padding:6px 2px}
+.intro .art{width:84px;height:84px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#e9f6ef,#d3eee0);color:var(--g1)}
+.intro .art svg{width:44px;height:44px;stroke-width:1.8}
+.intro h3{font-size:20px;font-weight:800}
+.intro p{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.85}
+.intro .btn{margin:14px 12px 4px;width:calc(100% - 24px)}
+
+/* ---------- certificate ---------- */
+.cert-wrap{margin-top:14px}
+.cert{
+  position:relative;background:#fffdf7;border-radius:16px;padding:18px 16px 16px;text-align:center;
+  border:2px solid #e6d3a3;box-shadow:0 8px 24px rgba(120,90,20,.12);
+  background-image:radial-gradient(circle at 12% 8%,#fff6dd 0,transparent 38%),radial-gradient(circle at 88% 92%,#eef8f1 0,transparent 40%);
+}
+.cert:before{content:"";position:absolute;inset:6px;border:1px solid #efe0bd;border-radius:12px;pointer-events:none}
+.cert .top-line{font-size:10.5px;letter-spacing:.5px;color:#9a7c3a;font-weight:700}
+.cert .org{font-size:13px;font-weight:800;color:#7a5f26;margin-top:2px;line-height:1.6}
+.cert h2{font-size:19px;font-weight:800;color:var(--g1);margin:9px 0 2px}
+.cert .sub{font-size:11.5px;color:#8a7a52}
+.cert .nm{font-size:24px;font-weight:800;color:#173e33;margin:12px 0 2px;line-height:1.5;
+  border-bottom:1.5px dashed #d8c79b;display:inline-block;padding:0 14px 4px;min-width:150px}
+.cert .body{font-size:12px;color:#5b5a45;line-height:1.9;margin-top:8px}
+.cert .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;
+  border-top:1px dashed #e2d3ae;padding-top:10px}
+.cert .cell{flex:1;font-size:10.5px;color:#8a7a52}
+.cert .cell b{display:block;font-size:13.5px;color:#173e33;font-weight:800;margin-top:1px}
+.cert .seal{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffd76e,#f0a900);color:#7a4f00;
+  box-shadow:0 3px 8px rgba(200,150,0,.35),inset 0 0 0 2px rgba(255,255,255,.5)}
+.cert .seal svg{width:26px;height:26px;stroke-width:2.2}
+.namebar{display:flex;gap:8px;margin-top:12px}
+.namebar input{
+  flex:1;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;
+  font-size:15px;background:#fff;color:var(--ink);outline:none;
+}
+.namebar input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(20,155,112,.12)}
+
+/* ---------- nav ---------- */
+nav.tabs{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;gap:2px;
+}
+nav.tabs .inner{display:flex;width:100%;max-width:540px;gap:2px}
+nav.tabs button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;
+  border-radius:12px;color:#8aa398;font-size:10.5px;font-weight:700;min-height:52px;
+  transition:color .15s,background .15s;
+}
+nav.tabs button svg{width:22px;height:22px;stroke-width:1.9}
+nav.tabs button.on{color:var(--g1);background:var(--mint)}
+nav.tabs button.on svg{stroke-width:2.3}
+
+@media (max-width:360px){
+  .hero h1{font-size:21px}
+  .stat .v{font-size:21px}
+  .bins{gap:8px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  header.top,nav.tabs,.no-print{display:none!important}
+  .view{display:none!important}
+  .view.on{display:block!important}
+  .cert{box-shadow:none;border-color:#c9b077}
+  main{padding:0}
+}
+</style>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-recycle" viewBox="0 0 24 24"><path d="M20.2 13.4a8.4 8.4 0 0 1-14.6 3.5"/><path d="M3.8 10.6A8.4 8.4 0 0 1 18.4 7"/><path d="M18.6 3.2v3.9h-3.9"/><path d="M5.4 20.8v-3.9h3.9"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.6L12 4l8 6.6V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2c0-1.5 1.2-2.6 2.7-2.6s2.6 1 2.6 2.4c0 1.9-2.6 1.9-2.6 3.9"/><circle cx="12" cy="16.6" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.5V7a3 3 0 0 0 3 3M16 5.5h2.5V7a3 3 0 0 1-3 3"/><path d="M12 12v4M9 20h6M10 20l.5-4h3l.5 4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5.5-13 14-13 0 8-5 13-14 13z"/><path d="M5 19c3.5-3.5 6.5-5.5 10-7"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6M10 20h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.4.3-.6.7-.6 1.2v1H9v-1c0-.5-.2-.9-.6-1.2A6 6 0 0 1 12 3z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.4A6 6 0 0 1 6 13.4C6 9.4 12 3 12 3z"/></symbol>
+<symbol id="i-weight" viewBox="0 0 24 24"><path d="M7.5 8h9l2.5 12H5z"/><path d="M9.5 8a2.5 2.5 0 1 1 5 0"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5.5 13.5H11l-1 8 8-11.5h-5.5z"/></symbol>
+<symbol id="i-oil" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V9l5-2v13"/><path d="M11 11h6a2 2 0 0 1 2 2v7"/><path d="M6 9l5-2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18.3" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.8c2 .5 3.3 2.4 3.3 5.2"/></symbol>
+<symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+<symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4v2.1c0 .7.3 1.1.8 1.6 1 .9 1.7 2 1.7 3.4v9.7c0 1.3-1 2.2-2.2 2.2H9.7c-1.2 0-2.2-.9-2.2-2.2V9.6c0-1.4.7-2.5 1.7-3.4.5-.5.8-.9.8-1.6z"/><path d="M7.6 12h8.8M7.6 15.6h8.8"/></symbol>
+<symbol id="i-can" viewBox="0 0 24 24"><path d="M6.6 5.4c0-1.1 2.4-2 5.4-2s5.4.9 5.4 2v13.2c0 1.1-2.4 2-5.4 2s-5.4-.9-5.4-2z"/><ellipse cx="12" cy="5.4" rx="5.4" ry="2"/><path d="M10.7 4.4h2.6"/><path d="M6.6 16.4h10.8"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8v4.2h4"/><path d="M9 12h6M9 15.4h6M9 8.6h2.4"/></symbol>
+<symbol id="i-banana" viewBox="0 0 24 24"><path d="M4.5 5.5c0 7.5 5.5 13 13 13 .9 0 1.7-.1 2.5-.4-6.4-1.2-11.1-5.9-12.3-12.3-.7.6-1.1 1.4-1.4 2.3"/><path d="M17.5 18.1c1.2.4 2.2.3 3-.2"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 7.5h13l1.2 13H4.3z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12l8.5-4M12 12v8.5"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M3.5 5.5h13v13h-13z"/><path d="M16.5 9H21v8a1.5 1.5 0 0 1-3 0V9"/><path d="M6.5 9h7M6.5 12h7M6.5 15h4"/></symbol>
+<symbol id="i-tuna" viewBox="0 0 24 24"><rect x="4.5" y="7" width="15" height="10" rx="3"/><ellipse cx="12" cy="7" rx="7.5" ry="2.2"/><path d="M4.5 12h15"/></symbol>
+<symbol id="i-peel" viewBox="0 0 24 24"><path d="M12 4a7.5 7.5 0 0 0-7.5 7.5V19h15v-7.5A7.5 7.5 0 0 0 12 4z"/><path d="M12 11.5v7.5M8 11.5c.4 2.5 1.6 4.6 3 6M16 11.5c-.4 2.5-1.6 4.6-3 6"/></symbol>
+<symbol id="i-shampoo" viewBox="0 0 24 24"><path d="M8.5 8.5h7V20a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20z"/><path d="M10 8.5V6h3.5V4H10"/><path d="M15.5 6h2"/><path d="M10 13h4"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M6 13a6 6 0 0 1 12 0v3H6z"/><path d="M6 16h12"/><path d="M9 9.5v3M12 8v4M15 9.5v3"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M9 6c-2.5 0-4.5 2.4-4.5 6s2.3 8 4.5 8c1 0 1.6-.5 3-.5s2 .5 3 .5c2.2 0 4.5-4.4 4.5-8s-2-6-4.5-6c-1.3 0-1.9.6-3 .6S10.3 6 9 6z"/><path d="M12 6V3.5M12 3.5c1.6 0 2.6-.6 3-1.5"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M6 8.2h12l-1.2 11.6c-.1 1-1 1.7-2 1.7H9.2c-1 0-1.9-.7-2-1.7z"/><path d="M4.4 8.2h15.2"/><path d="M9.6 5.2h4.8"/><path d="M10 5.2V3.6h4v1.6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4.5h11l-2 4 2 4H6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" class="ic"><use href="#i-recycle"/></svg></span>
+      <span><b>فرّزها صح</b><small>إعادة التدوير ببساطة</small></span>
+    </div>
+    <div class="badge">مسابقة<br>نعم نستطيع</div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section class="view on" id="v-home">
+    <div class="wrap">
+      <div class="hero">
+        <span class="blob"></span><span class="blob b2"></span>
+        <h1>إيه يعني «تدوير»؟</h1>
+        <p>
+          التدوير معناه إن الحاجة اللي كنا هانرميها — إزازة، علبة، ورقة — نرجّعها مادة خام تاني،
+          وتتحوّل لمنتج جديد بدل ما تروح مكب نفايات أو تتحرق أو توصل للنيل.
+          «فرّزها صح» معناه تحط كل حاجة في صندوقها الصح من الأول، لأن الفرز هو أول خطوة وكل حاجة بعده بتوقف عليه.
+        </p>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div class="t">نفرز</div><div class="d">كل حاجة في صندوقها</div></div>
+          <div class="step"><div class="n">2</div><div class="t">نجمّع</div><div class="d">الكيس يروح للمصنع</div></div>
+          <div class="step"><div class="n">3</div><div class="t">نصنع جديد</div><div class="d">خامة ترجع منتج</div></div>
+        </div>
+      </div>
+
+      <h2 class="sec-title"><span class="dot"></span> ليه التدوير مهم لمصر؟</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="v">100 <span>مليون طن</span></div>
+          <div class="k">مخلفات بتتولد في مصر كل سنة</div>
+          <div class="s">البرنامج الوطني لإدارة المخلفات الصلبة</div>
+        </div>
+        <div class="stat">
+          <div class="v">37<span>%</span></div>
+          <div class="k">نسبة التدوير آخر 2024، والهدف 60% بحلول 2027</div>
+          <div class="s">وزارة البيئة</div>
+        </div>
+        <div class="stat">
+          <div class="v">2.9 <span>مليون طن</span></div>
+          <div class="k">مخلفات بلاستيك سنويًا، من استهلاك 5 مليون طن بلاستيك</div>
+          <div class="s">مركز المعلومات ودعم اتخاذ القرار</div>
+        </div>
+        <div class="stat">
+          <div class="v">74 <span>ألف طن</span></div>
+          <div class="k">بلاستيك من مصر بيوصل البحر المتوسط سنويًا، منهم 55 ألف من النيل</div>
+          <div class="s">دراسة دولية (OECD)</div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:8px">
+        يعني تقريبًا كل ساعة مصر بتولّد أكتر من 11 ألف طن مخلفات. الفرز من البيت بيوفّر جزء من الرقم ده.
+      </p>
+
+      <h2 class="sec-title"><span class="dot"></span> إيه اللي بيتغيّر لما تفرز؟</h2>
+      <div class="card">
+        <ul class="clean">
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span><b>البلاستيك</b> بيرجع خيوط بوليستر ومواسير وشنط. تدوير كيلو بلاستيك بيوفّر حوالي 5.8 كيلوواط/ساعة من الكهرباء.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span><b>الألومنيوم</b> أغلى حاجة في الكيس: تدويره بيوفّر 95% من الطاقة مقارنة بتصنيعه من الخام.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span><b>الورق والكرتون</b> بيرجع ورق تاني. كل طن ورق مدوّر بيوفّر حوالي 17 شجرة و7 آلاف جالون ميه.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span><b>البواقي العضوية</b> بتبقى سماد وكبس، بدل ما تتراكم وتعمل ريحة وغازات.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span><b>الكيس النضيف</b> قيمته أعلى للجامع، فبيرجعله دخل أكتر، وده شغل لعدد أكبر من الناس.</span></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <button class="btn primary" data-go="game"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> العب الفرز</button>
+        <button class="btn amber" data-go="calc"><svg viewBox="0 0 24 24" class="ic"><use href="#i-calc"/></svg> احسب أثرك</button>
+        <button class="btn block" data-go="quiz"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> امتحن نفسك في 10 أسئلة وخد شهادة</button>
+      </div>
+
+      <details class="src">
+        <summary>المصادر والأرقام</summary>
+        <div class="body">
+          الأرقام من مصادر منشورة، ومكتوبة بالتقريب عشان تفضل مفهومة:<br>
+          • 100 مليون طن مخلفات سنويًا: البرنامج الوطني لإدارة المخلفات الصلبة (NSWMP)، 2023.<br>
+          • نسبة التدوير 37% آخر 2024 والهدف 60% في 2027: تصريحات وزارة البيئة، يونيو 2025.<br>
+          • استهلاك 5 مليون طن بلاستيك و2.9 مليون طن مخلفات بلاستيك: مركز المعلومات ودعم اتخاذ القرار (IDSC)، نقلًا عن دراسة UNIDO 2025.<br>
+          • 74 ألف طن بلاستيك للبحر المتوسط و55 ألف من النيل: Boucher &amp; Billard 2020، نقلًا عن OECD.<br>
+          • 5,774 كيلوواط/ساعة لكل طن بلاستيك مدوّر: Bureau of International Recycling.<br>
+          • توفير 95% من الطاقة في الألومنيوم: US EPA / US EIA.<br>
+          • طن ورق مدوّر = 17 شجرة و7,000 جالون ميه و4,100 كيلوواط/ساعة: US EPA / Utah State University.<br>
+          الموقع نفسه شغال من غير إنترنت، والروابط دي للاطلاع بس.
+        </div>
+      </details>
+      <p class="small" style="text-align:center;margin:18px 0 6px;font-size:11px">
+        «فرّزها صح» — مشروع الطالب سيد محمد · أولى ثانوي · بني سويف
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="view" id="v-game">
+    <div class="wrap">
+      <div id="gPlay">
+        <div class="ghead">
+          <span class="chip score"><svg viewBox="0 0 24 24" class="ic"><use href="#i-star"/></svg> النقاط <b id="gScore">0</b></span>
+          <span class="chip streak"><svg viewBox="0 0 24 24" class="ic"><use href="#i-bolt"/></svg> <span id="gStreak">0</span> متتالية</span>
+          <span class="chip"><span id="gRound">1</span> من 10</span>
+        </div>
+        <div class="pbar"><i id="gBar" style="width:0%"></i></div>
+
+        <div class="item">
+          <div class="art"><svg viewBox="0 0 24 24" class="ic" id="gArt"><use href="#i-bottle" id="gUse"/></svg></div>
+          <div class="name" id="gName">إزازة مياه</div>
+          <div class="q">اختار الصندوق الصح</div>
+        </div>
+
+        <div class="bins" id="gBins">
+          <button class="bin" data-c="plastic" aria-label="بلاستيك">
+            <span class="art"><svg viewBox="0 0 24 24" class="ic"><use href="#i-bottle"/></svg></span>
+            <span class="lbl">بلاستيك</span>
+          </button>
+          <button class="bin" data-c="paper" aria-label="ورق وكرتون">
+            <span class="art"><svg viewBox="0 0 24 24" class="ic"><use href="#i-paper"/></svg></span>
+            <span class="lbl">ورق وكرتون</span>
+          </button>
+          <button class="bin" data-c="metal" aria-label="معدن">
+            <span class="art"><svg viewBox="0 0 24 24" class="ic"><use href="#i-can"/></svg></span>
+            <span class="lbl">معدن (كانز)</span>
+          </button>
+          <button class="bin" data-c="organic" aria-label="عضوي">
+            <span class="art"><svg viewBox="0 0 24 24" class="ic"><use href="#i-leaf"/></svg></span>
+            <span class="lbl">عضوي (بواقي أكل)</span>
+          </button>
+        </div>
+
+        <div class="fb" id="gFb" role="status" aria-live="polite">
+          <div class="h" id="gFbH"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span id="gFbTitle">صح</span></div>
+          <div id="gFbTxt"></div>
+          <button class="btn primary next" id="gNext">التالي</button>
+        </div>
+        <p class="small" style="margin-top:10px">
+          الزجاج ليه صندوق لوحده في محطات الجمع، فمش موجود في اللعبة دي.
+        </p>
+      </div>
+
+      <div id="gDone" style="display:none">
+        <div class="card end">
+          <div class="ring" id="gRing" style="--p:0%"><div class="in"><b id="gFinal">0</b><small>من 100</small></div></div>
+          <h3 id="gDoneTitle">تمام!</h3>
+          <p id="gDoneMsg"></p>
+          <div class="cta">
+            <button class="btn primary" id="gAgain"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> العب تاني</button>
+            <button class="btn" data-go="quiz"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> الكويز</button>
+          </div>
+        </div>
+        <div class="card" id="gFacts">
+          <div class="sec-title" style="margin:0 0 6px"><span class="dot"></span> حاجات تفتكرها</div>
+          <ul class="clean">
+            <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span>اغسل العلبة أو الإزازة بسرعة قبل ما ترميها، البواقي بتلوّث الكيس كله.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span>اكبس الإزازة والعلبة عشان تاخد مكان أقل في الكيس.</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span>الورق المبلول أو المدهّن صعب يتدوّر، سيبه في العضوي.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="view" id="v-calc">
+    <div class="wrap">
+      <h2 class="sec-title" style="margin-top:4px"><span class="dot"></span> احسب أثرك في السنة</h2>
+      <p class="lead">حرّك المؤشر على عدد الإزازات والعلب اللي بتستهلكها في الأسبوع، وشوف الرقم بيوصل لإيه في سنة كاملة لو رجّعتها للتدوير.</p>
+
+      <div class="card">
+        <div class="slider-row">
+          <div class="top">
+            <div class="lbl"><span class="mini"><svg viewBox="0 0 24 24" class="ic"><use href="#i-bottle"/></svg></span> إزازة بلاستيك في الأسبوع</div>
+            <div class="num" id="cBN">10</div>
+          </div>
+          <input type="range" id="cB" min="0" max="60" step="1" value="10" aria-label="عدد الإزازات البلاستيك في الأسبوع">
+        </div>
+        <div class="slider-row">
+          <div class="top">
+            <div class="lbl"><span class="mini"><svg viewBox="0 0 24 24" class="ic"><use href="#i-can"/></svg></span> علبة كانز في الأسبوع</div>
+            <div class="num" id="cCN">5</div>
+          </div>
+          <input type="range" id="cC" min="0" max="60" step="1" value="5" aria-label="عدد علب الكانز في الأسبوع">
+        </div>
+      </div>
+
+      <div class="outs">
+        <div class="out">
+          <div class="v"><span id="oPieces">780</span> <span>قطعة</span></div>
+          <div class="k">في السنة</div>
+          <div class="s">إزازات + علب</div>
+        </div>
+        <div class="out blue">
+          <div class="v"><span id="oPlastic">9.8</span> <span>كجم</span></div>
+          <div class="k">بلاستيك متجنّب</div>
+          <div class="s">بدل ما يترمي أو يوصل النيل</div>
+        </div>
+        <div class="out">
+          <div class="v"><span id="oAlu">3.9</span> <span>كجم</span></div>
+          <div class="k">ألومنيوم متجنّب</div>
+          <div class="s">خام أقل من المنجم</div>
+        </div>
+        <div class="out amber">
+          <div class="v"><span id="oEnergy">113</span> <span>ك.و.س</span></div>
+          <div class="k">طاقة موفرة</div>
+          <div class="s">كهرباء مش هتتصرف في التصنيع</div>
+        </div>
+        <div class="out">
+          <div class="v"><span id="oOil">25</span> <span>لتر</span></div>
+          <div class="k">بترول موفّر</div>
+          <div class="s">البلاستيك أصله بترول</div>
+        </div>
+        <div class="out">
+          <div class="v"><span id="oCharges">5,650</span> <span>مرة</span></div>
+          <div class="k">شحن موبايل</div>
+          <div class="s">بنفس الطاقة الموفرة</div>
+        </div>
+        <div class="out wide">
+          <div class="k">طاقة كافية لتشغيل لمبة LED 10 وات لمدة</div>
+          <div class="v"><span id="oBulb">471</span> <span>يوم</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;background:linear-gradient(160deg,#f6fdf9,#eef8f2)">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px">
+          <svg viewBox="0 0 24 24" class="ic" style="width:20px;height:20px;color:var(--g1)"><use href="#i-users"/></svg>
+          لو 1000 طالب عملوا زيك
+        </div>
+        <p class="small" style="margin-top:6px;font-size:12.5px" id="oClass">
+          الفصل كله مع بعض بيوفّر حوالي 98 كجم بلاستيك و39 كجم ألومنيوم، وطاقة تكفي لمبة LED لمدة 129 سنة.
+        </p>
+      </div>
+      <p class="meth">
+        طريقة الحساب: إزازة بلاستيك 0.5 لتر = 25 جرام، علبة كانز 330 مل = 15 جرام.
+        كل كيلو بلاستيك مدوّر بيوفّر 5.77 كيلوواط/ساعة و2.6 لتر بترول، وكل كيلو ألومنيوم بيوفّر 14 كيلوواط/ساعة.
+        الأرقام تقديرية للتوضيح، والاستهلاك الحقيقي بيختلف من بيت لبيت.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="v-quiz">
+    <div class="wrap">
+      <div id="qIntro" class="card intro">
+        <div class="art"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg></div>
+        <h3>كويز إعادة التدوير</h3>
+        <p>10 أسئلة قصيرة عن الفرز والتدوير. جاوب واعرف السبب ورا كل إجابة، وفي الآخر تاخد شهادة باسمك.</p>
+        <button class="btn primary block" id="qStart">يلا نبدأ</button>
+      </div>
+
+      <div id="qPlay" style="display:none">
+        <div class="qmeta">
+          <span>سؤال <b id="qIdx">1</b> من 10</span>
+          <span>صح: <b id="qRight">0</b></span>
+        </div>
+        <div class="pbar"><i id="qBar" style="width:0%"></i></div>
+        <div class="qbox">
+          <div class="qtext" id="qText">السؤال</div>
+          <div class="opts" id="qOpts"></div>
+          <div class="fb" id="qFb" role="status" aria-live="polite">
+            <div class="h" id="qFbH"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span id="qFbTitle">صح</span></div>
+            <div id="qFbTxt"></div>
+            <button class="btn primary next" id="qNext">التالي</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="qDone" style="display:none">
+        <div class="card end no-print">
+          <div class="ring" id="qRing" style="--p:0%"><div class="in"><b id="qScore">0</b><small>من 10</small></div></div>
+          <h3 id="qDoneTitle">خلصت الكويز</h3>
+          <p id="qDoneMsg"></p>
+        </div>
+
+        <div class="card no-print">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px">
+            <svg viewBox="0 0 24 24" class="ic" style="width:20px;height:20px;color:var(--g1)"><use href="#i-flag"/></svg>
+            اكتب اسمك في الشهادة
+          </div>
+          <div class="namebar">
+            <input id="qName" type="text" placeholder="اسمك بالكامل" maxlength="40" aria-label="اسم الطالب في الشهادة">
+            <button class="btn primary" id="qPrint" style="min-height:48px;padding:0 16px">
+              <svg viewBox="0 0 24 24" class="ic"><use href="#i-print"/></svg> طباعة
+            </button>
+          </div>
+          <p class="small" style="margin-top:8px">الشهادة بتتحدّث وانت بتكتب، وتقدر تطبعها أو تحفظها PDF من زرار الطباعة.</p>
+        </div>
+
+        <div class="cert-wrap">
+          <div class="cert" id="cert">
+            <div class="top-line">مسابقة نعم نستطيع</div>
+            <div class="org">وزارة التربية والتعليم والتعليم الفني — مادة الكمبيوتر وتكنولوجيا المعلومات</div>
+            <h2>شهادة إتمام</h2>
+            <div class="sub">موقع «فرّزها صح» — إعادة التدوير</div>
+            <div class="nm" id="certName">اسم الطالب</div>
+            <div class="body">
+              أتم كويز إعادة التدوير وحصل على <b id="certScore">0 من 10</b>.<br>
+              شكرًا لأنك فرّزت صح.
+            </div>
+            <div class="row">
+              <div class="cell">التاريخ<b id="certDate">21 ديسمبر 2026</b></div>
+              <div class="seal"><svg viewBox="0 0 24 24" class="ic"><use href="#i-trophy"/></svg></div>
+              <div class="cell">المشروع<b>فرّزها صح</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta no-print">
+          <button class="btn" id="qAgain"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> كويز تاني</button>
+          <button class="btn amber" data-go="game"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> لعبة الفرز</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="أقسام الموقع">
+  <div class="inner">
+    <button data-go="home" class="on"><svg viewBox="0 0 24 24" class="ic"><use href="#i-home"/></svg> الرئيسية</button>
+    <button data-go="game"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> الفرز</button>
+    <button data-go="calc"><svg viewBox="0 0 24 24" class="ic"><use href="#i-calc"/></svg> الحاسبة</button>
+    <button data-go="quiz"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> الكويز</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ---------------- navigation ---------------- */
+  function go(name){
+    var v = $('#v-'+name);
+    if(!v) return;
+    $$('.view').forEach(function(x){ x.classList.remove('on'); });
+    v.classList.add('on');
+    $$('nav.tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.go===name); });
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-go]') : null;
+    if(b){ go(b.dataset.go); }
+  });
+
+  /* ---------------- sorting game ---------------- */
+  var ITEMS = [
+    {n:'إزازة مياه بلاستيك', i:'i-bottle', c:'plastic', f:'البلاستيك بيتحول لخيوط بوليستر ومواسير وشنط جديدة، ومش بيرجع ميه تاني.'},
+    {n:'علبة كانز', i:'i-can', c:'metal', f:'الألومنيوم أغلى حاجة في الكيس: تدويره بيوفّر 95% من الطاقة.'},
+    {n:'ورقة كراسة', i:'i-paper', c:'paper', f:'الورق بيرجع ورق جرائد وكرتون، وكل طن بيوفّر حوالي 17 شجرة.'},
+    {n:'قشر موز', i:'i-banana', c:'organic', f:'البواقي العضوية بتتحول سماد طبيعي يرجع للأرض بدل الكيماوي.'},
+    {n:'كيس بلاستيك', i:'i-bag', c:'plastic', f:'الشنط البلاستيك أخطر حاجة على النيل، بتتاكلها الأسماك والمواشي.'},
+    {n:'كرتونة فاضية', i:'i-box', c:'paper', f:'الكرتون من أنضف الخامات: يتكبس ويرجع كرتون تاني.'},
+    {n:'جريدة قديمة', i:'i-news', c:'paper', f:'الجريدة ممكن ترجع ورق أو تتحول علب بيض، المهم تكون ناشفة.'},
+    {n:'علبة تونة معدنية', i:'i-tuna', c:'metal', f:'اغسلها الأول عشان الريحة والزيت ميوسخوش الكيس.'},
+    {n:'قشر برتقان', i:'i-peel', c:'organic', f:'قشور الموالح بتحتاج وقت أطول، بس مكانها العضوي برضه.'},
+    {n:'زجاجة شامبو', i:'i-shampoo', c:'plastic', f:'أي عبوة بلاستيك فاضية مكانها صندوق البلاستيك، مش الزبالة العادية.'},
+    {n:'غطا إزازة', i:'i-cap', c:'plastic', f:'الأغطية صغيرة بس قيمتها عالية، بتتجمع وتتدوّر لوحدها.'},
+    {n:'قشر تفاح', i:'i-apple', c:'organic', f:'بقايا الفاكهة بتتحلل في أسابيع، وهي اللي بتعمل السماد.'}
+  ];
+  var gState = { deck:[], i:0, score:0, streak:0, answered:false };
+
+  function shuffle(a){
+    var x = a.slice();
+    for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=x[i]; x[i]=x[j]; x[j]=t; }
+    return x;
+  }
+
+  function gRender(){
+    var it = gState.deck[gState.i];
+    $('#gUse').setAttribute('href','#'+it.i);
+    $('#gName').textContent = it.n;
+    $('#gRound').textContent = gState.i+1;
+    $('#gScore').textContent = gState.score;
+    $('#gStreak').textContent = gState.streak;
+    $('#gBar').style.width = (gState.i/10*100)+'%';
+    gState.answered = false;
+    $$('#gBins .bin').forEach(function(b){ b.classList.remove('ok','no','dim'); });
+    $('#gFb').classList.remove('on');
+    $('#gNext').textContent = (gState.i===9) ? 'شوف النتيجة' : 'التالي';
+  }
+
+  function gStart(){
+    gState = { deck: shuffle(ITEMS).slice(0,10), i:0, score:0, streak:0, answered:false };
+    $('#gPlay').style.display='';
+    $('#gDone').style.display='none';
+    gRender();
+  }
+
+  function gAnswer(cat){
+    if(gState.answered) return;
+    gState.answered = true;
+    var it = gState.deck[gState.i];
+    var ok = (cat === it.c);
+    $$('#gBins .bin').forEach(function(b){
+      if(b.dataset.c === it.c) b.classList.add('ok');
+      else if(b.dataset.c === cat) b.classList.add('no');
+      else b.classList.add('dim');
+    });
+    if(ok){ gState.score += 10; gState.streak += 1; }
+    else { gState.streak = 0; }
+    $('#gScore').textContent = gState.score;
+    $('#gStreak').textContent = gState.streak;
+    var fb = $('#gFb');
+    fb.classList.remove('good','bad');
+    fb.classList.add('on', ok?'good':'bad');
+    $('#gFbH').querySelector('use').setAttribute('href', ok?'#i-check':'#i-x');
+    $('#gFbTitle').textContent = ok ? 'صح، كده بالظبط' : 'غلط، شوف الصح';
+    $('#gFbTxt').textContent = it.f;
+  }
+
+  function gNext(){
+    if(gState.i < 9){ gState.i++; gRender(); }
+    else { gFinish(); }
+  }
+
+  function gFinish(){
+    var s = gState.score, pct = s;
+    $('#gPlay').style.display='none';
+    $('#gDone').style.display='';
+    $('#gFinal').textContent = s;
+    $('#gRing').style.setProperty('--p', pct+'%');
+    var t,m;
+    if(s>=90){ t='ممتاز، فرّاز محترف'; m='جاوبت '+s+' من 100. انت كده تعرف تفرز أحسن من كتير من الناس، خليها عادة في البيت.'; }
+    else if(s>=70){ t='كويس جدًا'; m='جاوبت '+s+' من 100. غلطة ولا اتنين وانت تمام، جرّب تاني وشوف لو توصل لـ100.'; }
+    else if(s>=50){ t='بداية حلوة'; m='جاوبت '+s+' من 100. راجع حاجات تفتكرها تحت وجرّب تاني، الفرق بيبان بسرعة.'; }
+    else { t='يلا نجرب تاني'; m='جاوبت '+s+' من 100. متقلقش، اقرا التغذية الراجعة وجرّب مرة كمان، الأسئلة بتتغير.'; }
+    $('#gDoneTitle').textContent = t;
+    $('#gDoneMsg').textContent = m;
+  }
+
+  $('#gBins').addEventListener('click', function(e){
+    var b = e.target.closest('.bin'); if(!b) return;
+    gAnswer(b.dataset.c);
+  });
+  $('#gNext').addEventListener('click', gNext);
+  $('#gAgain').addEventListener('click', gStart);
+
+  /* ---------------- calculator ---------------- */
+  function fmt(x, d){
+    var n = Number(x);
+    if(!isFinite(n)) n = 0;
+    var dd = (d===undefined) ? 1 : d;
+    return n.toLocaleString('en-US', {minimumFractionDigits:dd, maximumFractionDigits:dd})
+            .replace(/\.0+$/, '');
+  }
+  function calc(){
+    var b = +$('#cB').value, c = +$('#cC').value;
+    var bottlesY = b*52, cansY = c*52;
+    var pkg = bottlesY*0.025, akg = cansY*0.015;
+    var energy = pkg*5.77 + akg*14;
+    var oil = pkg*2.6;
+    var bulbDays = energy/0.24;
+    var charges = energy/0.02;
+    $('#cBN').textContent = b;
+    $('#cCN').textContent = c;
+    $('#oPieces').textContent = fmt(bottlesY+cansY,0);
+    $('#oPlastic').textContent = fmt(pkg,1);
+    $('#oAlu').textContent = fmt(akg,1);
+    $('#oEnergy').textContent = fmt(energy,0);
+    $('#oOil').textContent = fmt(oil,1);
+    $('#oCharges').textContent = fmt(charges,0);
+    $('#oBulb').textContent = fmt(bulbDays,0);
+    var tP = pkg, tA = akg, tE = energy;
+    $('#oClass').textContent =
+      'لو 1000 طالب زيك: حوالي ' + fmt(tP*1000/1000,1) + ' طن بلاستيك، و' + fmt(tA*1000/1000,1) +
+      ' طن ألومنيوم، وطاقة تكفي لمبة LED 10 وات شغالة ' + fmt(tE*1000/0.24/365,0) + ' سنة.';
+  }
+  ['#cB','#cC'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+
+  /* ---------------- quiz ---------------- */
+  var QS = [
+    {q:'قبل ما ترمي إزازة بلاستيك في صندوق البلاستيك، أول حاجة تعملها إيه؟',
+     o:['تفضّيها من الميه وتغسلها بسرعة','تكسرها بالمقص','تحطها في كيس مع بواقي الأكل','تحرقها'],
+     a:0, e:'البواقي جوه الإزازة بتعطّن وبتلوّث الكيس كله، وبتقلل سعره عند الجامع.'},
+    {q:'علبة الكانز المعدنية مكانها فين؟',
+     o:['صندوق الورق','صندوق المعدن','صندوق العضوي','الزبالة العادية'],
+     a:1, e:'الألومنيوم والحديد بيدوبوا ويرجعوا معدن جديد، وتدويره بيوفّر 95% من الطاقة.'},
+    {q:'قشر الموز وبواقي الخضار تعتبر مخلفات…',
+     o:['بلاستيك','ورق','عضوية','معدن'],
+     a:2, e:'العضوي بيتحول سماد وكبس، ولو رميته مع البلاستيك بيوسّخ الخامة كلها.'},
+    {q:'تدوير الألومنيوم بيوفّر قد إيه من الطاقة مقارنة بتصنيعه من الخام؟',
+     o:['حوالي 10%','حوالي 25%','حوالي 50%','حوالي 95%'],
+     a:3, e:'ده أشهر رقم في التدوير: علبة واحدة مدوّرة توفّر طاقة تكفي تشغيل تلفزيون لساعات.'},
+    {q:'تدوير طن ورق واحد بيوفّر حوالي كام شجرة؟',
+     o:['17 شجرة','3 شجرات','50 شجرة','مفيش فرق'],
+     a:0, e:'وغير الشجر، الطن بيوفّر حوالي 7 آلاف جالون ميه و4,100 كيلوواط/ساعة.'},
+    {q:'مصر بتولّد حوالي كام مليون طن مخلفات في السنة؟',
+     o:['حوالي 5 مليون طن','حوالي 20 مليون طن','حوالي 100 مليون طن','حوالي 500 مليون طن'],
+     a:2, e:'ده رقم البرنامج الوطني لإدارة المخلفات الصلبة، وبيشمل كل أنواع المخلفات مش البلدية بس.'},
+    {q:'نسبة التدوير في مصر آخر 2024 كانت حوالي…',
+     o:['5%','37%','70%','95%'],
+     a:1, e:'وزارة البيئة قالت إنها وصلت 37% وهدفها 60% بحلول 2027.'},
+    {q:'إيه اللي يرفع قيمة الكيس عند الجامع؟',
+     o:['إنه يكون مفروز ونضيف','إنه يكون مليان ميه','إنه يكون فيه بواقي أكل','إنه يكون متحرق'],
+     a:0, e:'الكيس المفروز بيتباع كخامة جاهزة، فبيرجع دخل أكتر للجامع وللمصنع.'},
+    {q:'ورقة مدهّنة بزيت أو مبلولة بالميه تعمل فيها إيه؟',
+     o:['تحطها مع الورق عادي','تغسلها وتنشفها وتدوّرها','مينفعش تتدوّر، سيبه في العضوي','تحرقها في البيت'],
+     a:2, e:'الزيت والميه بيكسّروا ألياف الورق، فبتخرب دفعة التدوير كلها.'},
+    {q:'إيه أكبر فايدة للفرز من البيت؟',
+     o:['بيقلل اللي بيروح للمقالب والحرق','بيخلّي الزبالة أكتر','بيوفّر شنط بس','بيقلل عدد الصناديق'],
+     a:0, e:'الفرز من الأول بيقلل المخلفات اللي بتترمي في الشارع أو توصل للنيل، وبيرفع قيمة الخامة.'}
+  ];
+  var qState = { deck:[], i:0, right:0, answered:false, done:false };
+
+  function qBuild(){
+    qState.deck = QS.map(function(q){
+      var opts = q.o.map(function(t,k){ return {t:t, ok:(k===q.a)}; });
+      return {q:q.q, e:q.e, opts:shuffle(opts)};
+    });
+  }
+
+  function qRender(){
+    var item = qState.deck[qState.i];
+    qState.answered = false;
+    $('#qIdx').textContent = qState.i+1;
+    $('#qRight').textContent = qState.right;
+    $('#qBar').style.width = (qState.i/10*100)+'%';
+    $('#qText').textContent = item.q;
+    $('#qFb').classList.remove('on','good','bad');
+    var box = $('#qOpts');
+    box.innerHTML = '';
+    item.opts.forEach(function(o,k){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.dataset.k = k;
+      b.innerHTML = '<span class="k">'+(k+1)+'</span><span></span>';
+      b.lastChild.textContent = o.t;
+      box.appendChild(b);
+    });
+    $('#qNext').textContent = (qState.i===9) ? 'شوف النتيجة' : 'السؤال اللي بعده';
+  }
+
+  function qAnswer(k){
+    if(qState.answered) return;
+    qState.answered = true;
+    var item = qState.deck[qState.i];
+    var ok = item.opts[k].ok;
+    $$('#qOpts .opt').forEach(function(b){
+      var kk = +b.dataset.k;
+      if(item.opts[kk].ok) b.classList.add('ok');
+      else if(kk===k) b.classList.add('no');
+      else b.classList.add('dim');
+    });
+    if(ok) qState.right++;
+    $('#qRight').textContent = qState.right;
+    var fb = $('#qFb');
+    fb.classList.add('on', ok?'good':'bad');
+    $('#qFbH').querySelector('use').setAttribute('href', ok?'#i-check':'#i-x');
+    $('#qFbTitle').textContent = ok ? 'إجابة صح' : 'الإجابة الصح اتعلّمت';
+    $('#qFbTxt').textContent = item.e;
+  }
+
+  function qNext(){
+    if(qState.i < 9){ qState.i++; qRender(); }
+    else { qFinish(); }
+  }
+
+  function qFinish(){
+    var s = qState.right;
+    $('#qPlay').style.display='none';
+    $('#qDone').style.display='';
+    $('#qScore').textContent = s;
+    $('#qRing').style.setProperty('--p', (s*10)+'%');
+    var t,m;
+    if(s>=9){ t='ماشاء الله، 9 من 10 أو أكتر'; m='انت فاهم التدوير كويس. خد شهادتك وورّيها لمدرس الكمبيوتر.'; }
+    else if(s>=7){ t='نتيجة حلوة'; m='جاوبت '+s+' من 10. جرّب الكويز تاني بعد ما تقرا الأسئلة اللي غلطت فيها.'; }
+    else if(s>=5){ t='نص الطريق'; m='جاوبت '+s+' من 10. ارجع للصفحة الرئيسية واقرا الأرقام، وبعدها جرّب تاني.'; }
+    else { t='محتاج مراجعة صغيرة'; m='جاوبت '+s+' من 10. متزعلش، العب لعبة الفرز الأول وبعدها الكويز هيبقى أسهل.'; }
+    $('#qDoneTitle').textContent = t;
+    $('#qDoneMsg').textContent = m;
+    $('#certScore').textContent = s + ' من 10';
+  }
+
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function todayAr(){
+    var d = new Date();
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function qStart(){
+    qState = { deck:[], i:0, right:0, answered:false, done:false };
+    qBuild();
+    $('#qIntro').style.display='none';
+    $('#qDone').style.display='none';
+    $('#qPlay').style.display='';
+    $('#certDate').textContent = todayAr();
+    qRender();
+  }
+
+  $('#qStart').addEventListener('click', qStart);
+  $('#qAgain').addEventListener('click', qStart);
+  $('#qOpts').addEventListener('click', function(e){
+    var b = e.target.closest('.opt'); if(!b) return;
+    qAnswer(+b.dataset.k);
+  });
+  $('#qNext').addEventListener('click', qNext);
+  $('#qName').addEventListener('input', function(){
+    var v = this.value.trim();
+    var el = $('#certName');
+    el.textContent = v || 'اسم الطالب';
+    el.style.fontSize = (v.length > 24) ? '18px' : (v.length > 17 ? '21px' : '');
+  });
+  $('#qPrint').addEventListener('click', function(){ window.print(); });
+
+  /* ---------------- init ---------------- */
+  gStart();
+  calc();
+  $('#certDate').textContent = todayAr();
+
+  window.FZ = { go:go, gStart:gStart, gAnswer:gAnswer, gNext:gNext, calc:calc, qStart:qStart, qAnswer:qAnswer, qNext:qNext, _q:function(){return qState;}, _g:function(){return gState;} };
+})();
+</script>
+</body>
+</html>
