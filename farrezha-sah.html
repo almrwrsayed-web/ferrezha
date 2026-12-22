@@ -346,8 +346,76 @@ nav.tabs button.on svg{stroke-width:2.3}
 </header>
 
 <main>
+
+  <!-- ============ INTRO ============ -->
+  <section class="view on" id="v-intro">
+    <div class="wrap">
+      <div class="hero">
+        <span class="blob"></span><span class="blob b2"></span>
+        <h1>إيه اللي بيحصل للحاجة بعد ما ترميها؟</h1>
+        <p>
+          كل يوم بنرمي إزازة وعلبة وورقة من غير ما نفكر. الحاجات دي لو دخلت الزبالة العادية بتتحرق أو بتتراكم أو بتوصل للنيل،
+          لكن لو دخلت الصندوق الصح بترجع خامة تاني وتتحول لمنتج جديد.
+          في مصر بنولّد حوالي 100 مليون طن مخلفات كل سنة، ونسبة اللي بيتدوّر منها 37% بس.
+          الموقع ده هيوريك في 10 دقايق إن القرار الصغير في البيت بيفرق فعلًا، وهتفرز بنفسك وتاخد شهادة في الآخر.
+        </p>
+        <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" data-go="home"><svg viewBox="0 0 24 24" class="ic"><use href="#i-recycle"/></svg> يلا نبدأ</button>
+          <button class="btn" data-go="goals"><svg viewBox="0 0 24 24" class="ic"><use href="#i-flag"/></svg> أهداف البرنامج</button>
+        </div>
+        <div class="steps" style="margin-top:22px">
+          <div class="step"><div class="n">1</div><div class="t">نفرز</div><div class="d">كل حاجة في صندوقها</div></div>
+          <div class="step"><div class="n">2</div><div class="t">نجمّع</div><div class="d">الكيس يروح للمصنع</div></div>
+          <div class="step"><div class="n">3</div><div class="t">نصنع جديد</div><div class="d">خامة ترجع منتج</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GOALS ============ -->
+  <section class="view" id="v-goals">
+    <div class="wrap">
+      <div class="hero" style="padding-bottom:6px">
+        <h1>أهداف «فرّزها صح»</h1>
+        <p>
+          البرنامج ده معمول عشان الطالب يخرج منه بفهم عملي للتدوير، مش بمعلومات محفوظة.
+          الفئة المستهدفة: طلاب المرحلة الثانوية وأي حد في البيت. الوقت المتوقع: من 10 لـ15 دقيقة.
+        </p>
+      </div>
+
+      <h2 class="sec-title"><span class="dot"></span> الهدف العام</h2>
+      <div class="card">
+        <p style="margin:0">
+          إن الطالب يفرز مخلفاته اليومية صح، ويعرف أثر الفرز بالأرقام على مصر، ويحسب أثره هو بنفسه بدل ما يسمع عنه.
+        </p>
+      </div>
+
+      <h2 class="sec-title"><span class="dot"></span> الأهداف التفصيلية</h2>
+      <div class="card">
+        <ul class="clean">
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يعرّف التدوير بكلامه، ويفرّق بينه وبين الرمي أو الحرق.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يفرز 4 أنواع مخلفات (بلاستيك، معدن، ورق، عضوي) في المكان الصح من غير مساعدة.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يعرف يعني إيه كل نوع بيرجع لمنتج إيه، وكام طاقة أو شجر أو ميه بيتوفّر لما ندوّره.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يحسب أثره السنوي بنفسه من استهلاك بيته، ويشوف الرقم بالكيلو والطن.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يعرف أرقام مصر الحقيقية، ويعرف مصدر كل رقم بدل ما ياخده كلام مرسل.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span>
+            <span>يختبر نفسه في 10 أسئلة، وياخد شهادة إتمام باسمه لو جاوب صح.</span></li>
+        </ul>
+      </div>
+
+      <div class="btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn primary" data-go="game"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> ابدأ بلعبة الفرز</button>
+        <button class="btn amber" data-go="quiz"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> اختبر نفسك</button>
+      </div>
+    </div>
+  </section>
   <!-- ============ HOME ============ -->
-  <section class="view on" id="v-home">
+  <section class="view" id="v-home">
     <div class="wrap">
       <div class="hero">
         <span class="blob"></span><span class="blob b2"></span>
@@ -355,7 +423,7 @@ nav.tabs button.on svg{stroke-width:2.3}
         <p>
           التدوير معناه إن الحاجة اللي كنا هانرميها — إزازة، علبة، ورقة — نرجّعها مادة خام تاني،
           وتتحوّل لمنتج جديد بدل ما تروح مكب نفايات أو تتحرق أو توصل للنيل.
-          «فرّزها صح» معناه تحط كل حاجة في صندوقها الصح من الأول، لأن الفرز هو أول خطوة لأن الفرز هو أول خطوة وكل حاجة بعده بتتوقف عليه.
+          «فرّزها صح» معناه تحط كل حاجة في صندوقها الصح من الأول، لأن الفرز هو أول خطوة، وكل حاجة بعده بتتوقف عليه.
         </p>
         <div class="steps">
           <div class="step"><div class="n">1</div><div class="t">نفرز</div><div class="d">كل حاجة في صندوقها</div></div>
@@ -656,7 +724,8 @@ nav.tabs button.on svg{stroke-width:2.3}
 
 <nav class="tabs" aria-label="أقسام الموقع">
   <div class="inner">
-    <button data-go="home" class="on"><svg viewBox="0 0 24 24" class="ic"><use href="#i-home"/></svg> الرئيسية</button>
+    <button data-go="home"><svg viewBox="0 0 24 24" class="ic"><use href="#i-home"/></svg> الرئيسية</button>
+    <button data-go="goals"><svg viewBox="0 0 24 24" class="ic"><use href="#i-flag"/></svg> الأهداف</button>
     <button data-go="game"><svg viewBox="0 0 24 24" class="ic"><use href="#i-game"/></svg> الفرز</button>
     <button data-go="calc"><svg viewBox="0 0 24 24" class="ic"><use href="#i-calc"/></svg> الحاسبة</button>
     <button data-go="quiz"><svg viewBox="0 0 24 24" class="ic"><use href="#i-quiz"/></svg> الكويز</button>
